@@ -73,6 +73,7 @@ export function IssueWorkspacesSectionContainer({
       const localWorkspace = workspace.local_workspace_id
         ? localWorkspacesById.get(workspace.local_workspace_id)
         : undefined;
+      const localWorkspaceId = localWorkspace?.id ?? null;
 
       // Find all linked PRs for this workspace
       const linkedPrs = pullRequests
@@ -89,7 +90,7 @@ export function IssueWorkspacesSectionContainer({
 
       return {
         id: workspace.id,
-        localWorkspaceId: workspace.local_workspace_id,
+        localWorkspaceId,
         name: workspace.name,
         archived: workspace.archived,
         filesChanged: workspace.files_changed ?? 0,
